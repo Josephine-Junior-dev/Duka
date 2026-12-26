@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b45">
+<title>Mtaa Duka | Your Everyday Shopping</title>
+<style>
+:root{--green:#176b45;--dark:#123b2b;--lime:#d9f2a5;--cream:#fffaf0;--ink:#202820;--muted:#68736a;--line:#e8eee8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f7f8f4;color:var(--ink)}
+header{background:var(--green);color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0002}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.5px}.brand span{color:var(--lime)}.tag{font-size:11px;opacity:.85;margin-top:3px}
+.header-right{display:flex;gap:10px;align-items:center}.pill{border:1px solid #ffffff70;border-radius:30px;padding:9px 13px;color:white;background:transparent;font-weight:700;cursor:pointer}
+.hero{padding:42px 5%;background:linear-gradient(115deg,#e5f4d5,#fffaf0);display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:20px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.04;margin:0 0 12px;color:var(--dark)}.hero p{font-size:16px;color:#526456;line-height:1.6;max-width:540px}
+.hero-badge{background:white;border-radius:22px;padding:24px;text-align:center;box-shadow:0 10px 30px #17452b12}.hero-badge .emoji{font-size:65px}.hero-badge strong{display:block;color:var(--green);font-size:19px;margin-top:8px}
+main{max-width:1200px;margin:auto;padding:26px 5% 60px}.section-top{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2{color:var(--dark);margin:0 0 6px;font-size:25px}.sub{color:var(--muted);font-size:14px}
+.controls{display:flex;gap:9px;margin:20px 0;flex-wrap:wrap}.search{flex:1;min-width:190px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;background:white}
+select{border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--ink)}
+.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 15px}.cat{white-space:nowrap;border:1px solid #dce8dc;background:white;border-radius:25px;padding:9px 14px;cursor:pointer;color:#405247}.cat.active{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px #173b2410}
+.product-art{height:125px;display:grid;place-items:center;background:linear-gradient(140deg,#f2f7e9,#fff9e9);font-size:54px}.card-body{padding:13px;display:flex;flex-direction:column;flex:1}.category-label{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--green);font-weight:800}.card h3{font-size:15px;margin:6px 0}.unit{font-size:12px;color:var(--muted)}.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:13px;gap:6px}.price{font-weight:800;color:var(--dark);font-size:17px}.add{background:var(--green);color:white;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer}.add:hover{background:var(--dark)}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+.info{margin-top:30px;background:#eaf3e7;border-radius:18px;padding:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.info div{display:flex;gap:10px;align-items:center;color:#36513d;font-size:14px}.info b{display:block;color:var(--dark);margin-bottom:3px}
+footer{background:#123b2b;color:#e8f1e8;padding:28px 5%;text-align:center;font-size:13px}.footer-small{opacity:.75;margin-top:7px}
+.cart-panel{position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:white;z-index:10;box-shadow:-10px 0 35px #0002;transform:translateX(105%);transition:.25s;padding:20px;display:flex;flex-direction:column}.cart-panel.open{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.close{border:0;background:#edf3ed;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}.cart-items{overflow:auto;flex:1;padding:10px 0}.cart-line{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.cart-line small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:white;border-radius:7px;width:27px;height:27px;cursor:pointer}.cart-total{border-top:1px solid var(--line);padding-top:15px}.total-row{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:14px}.checkout{width:100%;padding:14px;background:#159653;color:white;border:0;border-radius:11px;font-size:15px;font-weight:800;cursor:pointer}.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px}
+.overlay{position:fixed;inset:0;background:#0006;z-index:9;display:none}.overlay.show{display:block}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){header{padding:12px 4%}.hero{grid-template-columns:1fr;padding:30px 5%}.hero-badge{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.product-art{height:105px;font-size:45px}.card-body{padding:10px}.price{font-size:15px}.info{grid-template-columns:1fr}.section-top{align-items:start}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">MTAA <span>DUKA</span></div><div class="tag">Your neighbourhood shop, online</div></div>
+ <div class="header-right"><button class="pill" onclick="openCart()">🛒 Basket <span id="cartCount">0</span></button></div>
+</header>
+<section class="hero">
+ <div><h1>Everyday essentials.<br><span style="color:#278052">Made easy.</span></h1>
+ <p>Shop sugar, cooking oil, soap, flour and household basics from your local Kenyan duka. Add items to your basket and send your order directly to the shop.</p>
+ <button class="add" style="padding:13px 19px" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop essentials ↓</button></div>
+ <div class="hero-badge"><div class="emoji">🛍️</div><strong>Karibu! Welcome.</strong><div class="sub" style="margin-top:6px">Quality basics for every home</div></div>
+</section>
+<main id="shop">
+ <div class="section-top"><div><h2>Shop our products</h2><div class="sub">Browse everyday items and add them to your basket.</div></div><div class="sub">Prices in Kenya Shillings (KES)</div></div>
+ <div class="controls"><input class="search" id="search" placeholder="Search sugar, cooking oil, soap..." oninput="render()"><select id="sort" onchange="render()"><option value="default">Sort: Recommended</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div>
+ <div class="categories" id="categories"></div>
+ <div class="grid" id="products"></div>
+ <section class="info">
+  <div>🚚 <span><b>Local delivery</b>Ask us about delivery in your area.</span></div>
+  <div>📱 <span><b>Easy ordering</b>Send your basket through WhatsApp.</span></div>
+  <div>🇰🇪 <span><b>Made for Kenya</b>Prices shown in Kenyan shillings.</span></div>
+ </section>
+</main>
+<footer><div style="font-size:19px;font-weight:800">MTAA DUKA</div><div>Thank you for shopping with your local duka.</div><div class="footer-small">Shop name, contact and product prices can be customised for your business.</div></footer>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cart">
+ <div class="cart-head"><div><h2 style="margin:0">Your basket</h2><div class="sub">Review your shopping</div></div><button class="close" onclick="closeCart()">×</button></div>
+ <div class="cart-items" id="cartItems"></div>
+ <div class="cart-total"><div class="total-row"><span>Total</span><span id="total">KSh 0</span></div><button class="checkout" onclick="checkout()">Order via WhatsApp</button><div class="note">Your WhatsApp order will include the items and total. The shop will confirm stock, delivery and final payment details.</div></div>
+</aside>
+<script>
+// CUSTOMISE THESE TWO SETTINGS BEFORE PUBLISHING:
+const SHOP_NAME = "Mtaa Duka";
+const WHATSAPP_NUMBER = "2547XXXXXXXX"; // Replace with shop number, e.g. 254712345678 (no + sign).
+const products = [
+ {id:1,name:"White Sugar",unit:"1 kg",price:180,cat:"Food",emoji:"🍚"},
+ {id:2,name:"White Sugar",unit:"2 kg",price:350,cat:"Food",emoji:"🍚"},
+ {id:3,name:"Maize Flour",unit:"2 kg",price:160,cat:"Food",emoji:"🌽"},
+ {id:4,name:"Wheat Flour",unit:"2 kg",price:190,cat:"Food",emoji:"🌾"},
+ {id:5,name:"Cooking Oil",unit:"1 litre",price:320,cat:"Food",emoji:"🫗"},
+ {id:6,name:"Cooking Oil",unit:"2 litres",price:620,cat:"Food",emoji:"🫗"},
+ {id:7,name:"Rice",unit:"1 kg",price:190,cat:"Food",emoji:"🍚"},
+ {id:8,name:"Pasta",unit:"500 g",price:110,cat:"Food",emoji:"🍝"},
+ {id:9,name:"Tea Leaves",unit:"250 g",price:150,cat:"Food",emoji:"🫖"},
+ {id:10,name:"Salt",unit:"1 kg",price:70,cat:"Food",emoji:"🧂"},
+ {id:11,name:"Bar Soap",unit:"800 g",price:230,cat:"Household",emoji:"🧼"},
+ {id:12,name:"Bathing Soap",unit:"Bar",price:90,cat:"Household",emoji:"🧴"},
+ {id:13,name:"Washing Powder",unit:"1 kg",price:220,cat:"Household",emoji:"🫧"},
+ {id:14,name:"Dishwashing Liquid",unit:"500 ml",price:160,cat:"Household",emoji:"🧽"},
+ {id:15,name:"Toilet Paper",unit:"Single roll",price:40,cat:"Household",emoji:"🧻"},
+ {id:16,name:"Toothpaste",unit:"Small tube",price:100,cat:"Personal Care",emoji:"🪥"},
+ {id:17,name:"Petroleum Jelly",unit:"Small jar",price:100,cat:"Personal Care",emoji:"🧴"},
+ {id:18,name:"Matches",unit:"Box",price:10,cat:"Household",emoji:"🔥"},
+ {id:19,name:"Bottled Water",unit:"1 litre",price:70,cat:"Drinks",emoji:"💧"},
+ {id:20,name:"Soda",unit:"500 ml",price:80,cat:"Drinks",emoji:"🥤"}
+];
+let category="All", basket={};
+const money=n=>"KSh "+n.toLocaleString("en-KE");
+function renderCategories(){let cats=["All",...new Set(products.map(p=>p.cat))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${category===c?'active':''}" onclick="category='${c}';renderCategories();render()">${c}</button>`).join("")}
+function render(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(category==="All"||p.cat===category)&&(p.name+" "+p.unit+" "+p.cat).toLowerCase().includes(q));let sort=document.getElementById("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="card"><div class="product-art">${p.emoji}</div><div class="card-body"><div class="category-label">${p.cat}</div><h3>${p.name}</h3><div class="unit">${p.unit}</div><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="add(${p.id})">＋ Add</button></div></div></article>`).join(""):`<div class="empty">No matching products. Try another search.</div>`}
+function add(id){basket[id]=(basket[id]||0)+1;updateCart()}
+function change(id,delta){basket[id]=(basket[id]||0)+delta;if(basket[id]<=0)delete basket[id];updateCart()}
+function updateCart(){let entries=Object.entries(basket);let count=entries.reduce((s,[id,n])=>s+n,0),total=entries.reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);document.getElementById("cartCount").textContent=count;document.getElementById("total").textContent=money(total);document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,n])=>{let p=products.find(x=>x.id==id);return `<div class="cart-line"><div><b>${p.name}</b><small>${p.unit} · ${money(p.price)} each</small></div><div class="qty"><button onclick="change(${id},-1)">−</button>${n}<button onclick="change(${id},1)">＋</button></div></div>`}).join(""):`<div class="empty">Your basket is empty.<br>Add some essentials to get started.</div>`}
+function openCart(){document.getElementById("cart").classList.add("open");document.getElementById("overlay").classList.add("show")}
+function closeCart(){document.getElementById("cart").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
+function checkout(){let entries=Object.entries(basket);if(!entries.length){alert("Your basket is empty.");return}if(WHATSAPP_NUMBER.includes("X")){alert("The shop owner needs to add the WhatsApp number in the website settings before orders can be sent.");return}let total=0;let lines=entries.map(([id,n])=>{let p=products.find(x=>x.id==id);total+=p.price*n;return `• ${p.name} (${p.unit}) x ${n} = ${money(p.price*n)}`});let msg=`Hello ${SHOP_NAME}, I would like to order:\n\n${lines.join("\n")}\n\nTotal: ${money(total)}\n\nPlease confirm availability and delivery.`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank")}
+renderCategories();render();updateCart();
+</script>
+</body></html>
