@@ -63,32 +63,32 @@ footer{background:#123b2b;color:#e8f1e8;padding:28px 5%;text-align:center;font-s
 const SHOP_NAME = "Mtaa Duka";
 const WHATSAPP_NUMBER = "2547XXXXXXXX"; // Replace with shop number, e.g. 254712345678 (no + sign).
 const products = [
- {id:1,name:"White Sugar",unit:"1 kg",price:180,cat:"Food",emoji:"🍚"},
- {id:2,name:"White Sugar",unit:"2 kg",price:350,cat:"Food",emoji:"🍚"},
- {id:3,name:"Maize Flour",unit:"2 kg",price:160,cat:"Food",emoji:"🌽"},
- {id:4,name:"Wheat Flour",unit:"2 kg",price:190,cat:"Food",emoji:"🌾"},
- {id:5,name:"Cooking Oil",unit:"1 litre",price:320,cat:"Food",emoji:"🫗"},
- {id:6,name:"Cooking Oil",unit:"2 litres",price:620,cat:"Food",emoji:"🫗"},
- {id:7,name:"Rice",unit:"1 kg",price:190,cat:"Food",emoji:"🍚"},
- {id:8,name:"Pasta",unit:"500 g",price:110,cat:"Food",emoji:"🍝"},
- {id:9,name:"Tea Leaves",unit:"250 g",price:150,cat:"Food",emoji:"🫖"},
- {id:10,name:"Salt",unit:"1 kg",price:70,cat:"Food",emoji:"🧂"},
- {id:11,name:"Bar Soap",unit:"800 g",price:230,cat:"Household",emoji:"🧼"},
- {id:12,name:"Bathing Soap",unit:"Bar",price:90,cat:"Household",emoji:"🧴"},
- {id:13,name:"Washing Powder",unit:"1 kg",price:220,cat:"Household",emoji:"🫧"},
- {id:14,name:"Dishwashing Liquid",unit:"500 ml",price:160,cat:"Household",emoji:"🧽"},
- {id:15,name:"Toilet Paper",unit:"Single roll",price:40,cat:"Household",emoji:"🧻"},
- {id:16,name:"Toothpaste",unit:"Small tube",price:100,cat:"Personal Care",emoji:"🪥"},
- {id:17,name:"Petroleum Jelly",unit:"Small jar",price:100,cat:"Personal Care",emoji:"🧴"},
- {id:18,name:"Matches",unit:"Box",price:10,cat:"Household",emoji:"🔥"},
- {id:19,name:"Bottled Water",unit:"1 litre",price:70,cat:"Drinks",emoji:"💧"},
- {id:20,name:"Soda",unit:"500 ml",price:80,cat:"Drinks",emoji:"🥤"}
+ {id:1,name:"Mumias White Sugar",brand:"Mumias",unit:"1 kg",price:180,cat:"Sugar & Tea",emoji:"🍚"},
+ {id:2,name:"Kabras Sugar",brand:"Kabras",unit:"2 kg",price:350,cat:"Sugar & Tea",emoji:"🍚"},
+ {id:3,name:"Ajab Maize Meal",brand:"Ajab",unit:"2 kg",price:172,cat:"Flour & Grains",emoji:"🌽"},
+ {id:4,name:"Jogoo Maize Meal",brand:"Jogoo",unit:"2 kg",price:165,cat:"Flour & Grains",emoji:"🌽"},
+ {id:5,name:"Pembe Maize Flour",brand:"Pembe",unit:"2 kg",price:154,cat:"Flour & Grains",emoji:"🌽"},
+ {id:6,name:"Ajab All Purpose Wheat Flour",brand:"Ajab",unit:"2 kg",price:175,cat:"Flour & Grains",emoji:"🌾"},
+ {id:7,name:"Exe All Purpose Flour",brand:"Exe",unit:"2 kg",price:180,cat:"Flour & Grains",emoji:"🌾"},
+ {id:8,name:"Dola Vegetable Cooking Oil",brand:"Dola",unit:"1 litre",price:383,cat:"Cooking Oil",emoji:"🫗"},
+ {id:9,name:"Rina Vegetable Cooking Oil",brand:"Rina",unit:"1 litre",price:350,cat:"Cooking Oil",emoji:"🫗"},
+ {id:10,name:"Fresh Fri Cooking Oil",brand:"Fresh Fri",unit:"1 litre",price:350,cat:"Cooking Oil",emoji:"🫗"},
+ {id:11,name:"Daawat Basmati Rice",brand:"Daawat",unit:"1 kg",price:335,cat:"Flour & Grains",emoji:"🍚"},
+ {id:12,name:"Mwea Pishori Rice",brand:"Mwea",unit:"1 kg",price:180,cat:"Flour & Grains",emoji:"🍚"},
+ {id:13,name:"Sunlight Washing Powder",brand:"Sunlight",unit:"1 kg",price:220,cat:"Laundry & Cleaning",emoji:"🫧"},
+ {id:14,name:"Ariel Washing Powder",brand:"Ariel",unit:"Small pack",price:50,cat:"Laundry & Cleaning",emoji:"🫧"},
+ {id:15,name:"Omo Washing Powder",brand:"Omo",unit:"Small pack",price:50,cat:"Laundry & Cleaning",emoji:"🫧"},
+ {id:16,name:"Geisha Bathing Soap",brand:"Geisha",unit:"Bar",price:90,cat:"Personal Care",emoji:"🧼"},
+ {id:17,name:"Dettol Soap",brand:"Dettol",unit:"Bar",price:100,cat:"Personal Care",emoji:"🧼"},
+ {id:18,name:"Blue Band Original",brand:"Blue Band",unit:"Small tub",price:120,cat:"Food",emoji:"🧈"},
+ {id:19,name:"Ketepa Tea Leaves",brand:"Ketepa",unit:"250 g",price:150,cat:"Sugar & Tea",emoji:"🫖"},
+ {id:20,name:"Royco Mchuzi Mix",brand:"Royco",unit:"Small sachet",price:10,cat:"Food",emoji:"🧂"}
 ];
 let category="All", basket={};
 const money=n=>"KSh "+n.toLocaleString("en-KE");
 function renderCategories(){let cats=["All",...new Set(products.map(p=>p.cat))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${category===c?'active':''}" onclick="category='${c}';renderCategories();render()">${c}</button>`).join("")}
 function render(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(category==="All"||p.cat===category)&&(p.name+" "+p.unit+" "+p.cat).toLowerCase().includes(q));let sort=document.getElementById("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
-document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="card"><div class="product-art">${p.emoji}</div><div class="card-body"><div class="category-label">${p.cat}</div><h3>${p.name}</h3><div class="unit">${p.unit}</div><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="add(${p.id})">＋ Add</button></div></div></article>`).join(""):`<div class="empty">No matching products. Try another search.</div>`}
+document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="card"><div class="product-art">${p.emoji}</div><div class="card-body"><div class="category-label">${p.brand} · ${p.cat}</div><h3>${p.name}</h3><div class="unit">${p.unit}</div><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="add(${p.id})">＋ Add</button></div></div></article>`).join(""):`<div class="empty">No matching products. Try another search.</div>`}
 function add(id){basket[id]=(basket[id]||0)+1;updateCart()}
 function change(id,delta){basket[id]=(basket[id]||0)+delta;if(basket[id]<=0)delete basket[id];updateCart()}
 function updateCart(){let entries=Object.entries(basket);let count=entries.reduce((s,[id,n])=>s+n,0),total=entries.reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);document.getElementById("cartCount").textContent=count;document.getElementById("total").textContent=money(total);document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,n])=>{let p=products.find(x=>x.id==id);return `<div class="cart-line"><div><b>${p.name}</b><small>${p.unit} · ${money(p.price)} each</small></div><div class="qty"><button onclick="change(${id},-1)">−</button>${n}<button onclick="change(${id},1)">＋</button></div></div>`}).join(""):`<div class="empty">Your basket is empty.<br>Add some essentials to get started.</div>`}
