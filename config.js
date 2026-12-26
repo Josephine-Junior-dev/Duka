@@ -1,7 +1,6 @@
-// Duka browser configuration.
-// Add the EXISTING Garage Operations project's public anon/publishable key here.
-// Never use a service_role key in this file.
+// Shared Garage Operations Supabase configuration.
+// Public publishable key only. Never place a service_role/secret key in browser code.
 window.DUKA_CONFIG = {
   supabaseUrl: "https://ptluwoeogfkqavhspdjj.supabase.co",
-  supabaseAnonKey: "PASTE_YOUR_SUPABASE_ANON_KEY_HERE"
+  supabaseAnonKey: "sb_publishable_wDsWINauH0jX9rezsEwczw_RovrM6Nv"
 };
